@@ -9,7 +9,71 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
 
-<link href="estilos.css" rel="stylesheet"/></head>
+<style>
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, sans-serif; background: #FFFFFF; color: #2B1A10; }
+a { color: inherit; text-decoration: none; }
+html { scroll-behavior: smooth; }
+.sec { padding: 72px 6vw; }
+.in { max-width: 1200px; margin: 0 auto; }
+.h2 { font-family: 'Space Grotesk', sans-serif; font-size: 36px; margin: 0 0 32px; }
+.btn { display: inline-block; font-weight: 600; padding: 16px 28px; border-radius: 8px; background: #FF7A1A; color: #2B1A10; }
+@media (max-width: 640px) {
+  h1 { font-size: 38px !important; }
+  .h2 { font-size: 28px; }
+}
+
+/* Estilos que antes estaban escritos directamente en el HTML */
+.estilo-1 { font-family:Inter,sans-serif;background:#FFFFFF;color:#2B1A10;min-height:100vh }
+.estilo-2 { display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:18px 6vw;border-bottom:1px solid #F5D5BC }
+.estilo-3 { display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#2B1A10 }
+.estilo-4 { color:#E8590C }
+.estilo-5 { display:flex;flex-wrap:wrap;gap:20px;align-items:center;font-size:15px;font-weight:500 }
+.estilo-6 { display:inline-block;padding:12px 4px }
+.estilo-7 { padding:12px 20px }
+.estilo-8 { background:#FFF4EA }
+.estilo-9 { max-width:860px;text-align:center }
+.estilo-10 { font-family:'Space Grotesk',sans-serif;font-size:56px;line-height:1.06;margin:0 0 20px }
+.estilo-11 { font-size:20px;line-height:1.55;margin:0 0 32px }
+.estilo-12 { text-align:center }
+.estilo-13 { display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px }
+.estilo-14 { background:#FFE8D6;border-radius:16px;padding:32px }
+.estilo-15 { font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;margin-bottom:16px }
+.estilo-16 { padding-left:20px;line-height:2;margin:0 }
+.estilo-17 { background:#FF7A1A;color:#2B1A10;border-radius:16px;padding:32px }
+.estilo-18 { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px }
+.estilo-19 { background:#2B1A10;color:#FFFFFF;border-radius:12px;padding:24px }
+.estilo-20 { font-family:'Space Grotesk',sans-serif;font-size:20px;margin:0 0 8px }
+.estilo-21 { margin:0;line-height:1.5;font-size:16px }
+.estilo-22 { background:#FF7A1A;color:#2B1A10;border-radius:12px;padding:24px }
+.estilo-23 { background:#C2410C;color:#FFFFFF;border-radius:12px;padding:24px }
+.estilo-24 { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px }
+.estilo-25 { background:#fff;border:1px solid #F5D5BC;border-radius:12px;padding:24px }
+.estilo-26 { font-family:'Space Grotesk',sans-serif;font-weight:700;color:#C2410C }
+.estilo-27 { font-family:'Space Grotesk',sans-serif;font-size:22px;margin:6px 0 8px }
+.estilo-28 { margin:0;line-height:1.55 }
+.estilo-29 { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:stretch }
+.estilo-30 { background:#FFFFFF;border:1px solid #F5D5BC;border-radius:16px;padding:32px;display:flex;flex-direction:column }
+.estilo-31 { font-weight:600 }
+.estilo-32 { font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;margin:8px 0 18px }
+.estilo-33 { font-size:16px;font-weight:500 }
+.estilo-34 { padding-left:20px;line-height:1.7;margin:0 0 24px;flex:1 }
+.estilo-35 { background:#FFFFFF;border:2px solid #FF7A1A;border-radius:16px;padding:32px;display:flex;flex-direction:column }
+.estilo-36 { font-weight:600;color:#C2410C }
+.estilo-37 { background:#FF7A1A;color:#2B1A10;text-align:center }
+.estilo-38 { max-width:760px }
+.estilo-39 { margin-bottom:12px }
+.estilo-40 { font-size:18px;margin:0 0 28px }
+.estilo-41 { background:#FFFFFF;color:#C2410C }
+.estilo-42 { padding:20px 6vw;text-align:center;font-size:14px;color:#7A4A2E }
+.estilo-43 { position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:50 }
+
+@media (max-width: 640px) {
+  .sec { padding: 52px 6vw; }
+}
+
+</style></head>
 <body>
 <div class="estilo-1">
 <div class="estilo-2">
@@ -55,5 +119,12 @@
 </div>
 
 
-<script defer="True" src="script.js"></script></body>
+<script>
+// Funciones generales de la página.
+document.addEventListener("DOMContentLoaded", () => {
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+});
+
+</script></body>
 </html>
