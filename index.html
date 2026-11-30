@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="es">
 <head>
 <meta charset="utf-8"/>
@@ -10,7 +9,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
 
 <style>
-
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Inter, sans-serif; background: #FFFFFF; color: #2B1A10; }
 a { color: inherit; text-decoration: none; }
@@ -24,14 +22,14 @@ html { scroll-behavior: smooth; }
   .h2 { font-size: 28px; }
 }
 
-/* Estilos que antes estaban escritos directamente en el HTML */
+/* Estilos de la página */
 .estilo-1 { font-family:Inter,sans-serif;background:#FFFFFF;color:#2B1A10;min-height:100vh }
 .estilo-2 { display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:18px 6vw;border-bottom:1px solid #F5D5BC }
 .estilo-3 { display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#2B1A10 }
 .estilo-4 { color:#E8590C }
 .estilo-5 { display:flex;flex-wrap:wrap;gap:20px;align-items:center;font-size:15px;font-weight:500 }
 .estilo-6 { display:inline-block;padding:12px 4px }
-.estilo-7 { padding:12px 20px color:white; }
+.estilo-7 { padding:12px 20px; color:#FFFFFF !important; }
 .estilo-8 { background:#FFF4EA }
 .estilo-9 { max-width:860px;text-align:center }
 .estilo-10 { font-family:'Space Grotesk',sans-serif;font-size:56px;line-height:1.06;margin:0 0 20px }
@@ -50,7 +48,8 @@ html { scroll-behavior: smooth; }
 .estilo-23 { background:#C2410C;color:#FFFFFF;border-radius:12px;padding:24px }
 .estilo-24 { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px }
 .estilo-25 { background:#fff;border:1px solid #F5D5BC;border-radius:12px;padding:24px;overflow:hidden }
-.paso-imagen { display:block;width:100%;height:auto;max-height:260px;object-fit:contain;object-position:center;margin:18px auto 16px;border:1px solid #F5D5BC;border-radius:8px;background:#FFF4EA }
+.paso-imagen { display:block;width:100%;height:auto;max-height:260px;object-fit:contain;object-position:center;margin:18px auto 16px;border:1px solid #F5D5BC;border-radius:8px;background:#FFF4EA;cursor:zoom-in;transition:transform 0.2s ease, box-shadow 0.2s ease; }
+.paso-imagen:hover { transform:scale(1.02);box-shadow:0 4px 12px rgba(43,26,16,0.12); }
 .estilo-26 { font-family:'Space Grotesk',sans-serif;font-weight:700;color:#C2410C }
 .estilo-27 { font-family:'Space Grotesk',sans-serif;font-size:22px;margin:6px 0 8px }
 .estilo-28 { margin:0;line-height:1.55 }
@@ -65,8 +64,10 @@ html { scroll-behavior: smooth; }
 .estilo-37 { background:#FF7A1A;color:#2B1A10;text-align:center }
 .estilo-38 { max-width:760px }
 .estilo-39 { margin-bottom:12px }
-.estilo-40 { font-size:18px;margin:0 0 28px }
+.estilo-40 { font-size:18px;margin:0 0 28px;line-height:1.6 }
 .estilo-41 { background:#FFFFFF;color:#C2410C }
+.estilo-41-sec { background:#2B1A10;color:#FFFFFF }
+.botones-contacto { display:flex;flex-wrap:wrap;gap:14px;justify-content:center }
 .estilo-42 { padding:20px 6vw;text-align:center;font-size:14px;color:#7A4A2E }
 .estilo-43 {
   position: fixed;
@@ -83,66 +84,241 @@ html { scroll-behavior: smooth; }
   z-index: 99999;
 }
 
+/* Modal para agrandar imágenes */
+.visor-modal {
+  display: none;
+  position: fixed;
+  z-index: 100000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  cursor: zoom-out;
+}
+.visor-modal.activo {
+  display: flex;
+}
+.visor-contenido {
+  max-width: 95%;
+  max-height: 90vh;
+  border-radius: 8px;
+  background: #FFFFFF;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  cursor: default;
+}
+.visor-cerrar {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: #FFFFFF;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+}
+
 @media (max-width: 640px) {
   .sec { padding: 52px 6vw; }
 }
-
-</style></head>
+</style>
+</head>
 <body>
 <div class="estilo-1">
-<div class="estilo-2">
-<div class="estilo-3"><span>Sistema Avícola <span class="estilo-4">Mype</span></span></div>
-<div class="estilo-5"><a class="estilo-6" href="#caracteristicas">Características</a><a class="estilo-6" href="#como-funciona">Cómo funciona</a><a class="estilo-6" href="#planes">Planes</a><a class="btn estilo-7" href="https://wa.me/51970338838?text=Hola%2C%20quiero%20una%20demo%20del%20Sistema%20Av%C3%ADcola">Demo Gratis</a></div>
-</div>
-<div class="sec estilo-8"><div class="in estilo-9">
-<h1 class="estilo-10">¿Todavía anotas tus boletas en un <span class="estilo-4">cuaderno</span>?</h1>
-<p class="estilo-11">Pasa tu avícola a un sistema que registra boletas, pagos y gastos por ti, y te muestra el saldo del día sin hacer cuentas.</p>
-<a class="btn" href="https://wa.me/51970338838?text=Hola%2C%20quiero%20una%20demo%20del%20Sistema%20Av%C3%ADcola">Quiero verlo funcionando</a>
-</div></div>
-<div class="sec"><div class="in">
-<h2 class="h2 estilo-12">Del cuaderno al sistema</h2>
-<div class="estilo-13">
-<div class="estilo-14"><div class="estilo-15">Antes</div>
-<ul class="estilo-16"><li>Boletas anotadas a mano</li><li>Cuentas con calculadora</li><li>Pagos a proveedores sin control</li><li>Un saldo que no siempre cuadra</li></ul></div>
-<div class="estilo-17"><div class="estilo-15">Con Sistema Avícola</div>
-<ul class="estilo-16"><li>Boletas digitadas en segundos</li><li>Pagos y gastos ordenados</li><li>Saldo a favor de cada proveedor</li><li>Saldo del día al instante</li></ul></div>
-</div></div></div>
-<div class="sec estilo-8" id="caracteristicas"><div class="in">
-<h2 class="h2 estilo-12">Características</h2>
-<div class="estilo-18"><div class="estilo-19"><h3 class="estilo-20">Clientes y Boletas</h3><p class="estilo-21">Registro de clientes, boletas con devoluciones y exportación a Excel.</p></div><div class="estilo-22"><h3 class="estilo-20">Pagos y Saldos</h3><p class="estilo-21">Historial de pagos, gestión de saldos y reportes diarios.</p></div><div class="estilo-23"><h3 class="estilo-20">Reportes y Backups</h3><p class="estilo-21">Exportación, backup automático y limpieza de datos antiguos.</p></div></div>
-</div></div>
-<div class="sec" id="como-funciona"><div class="in">
-<h2 class="h2 estilo-12">Así funciona, en 3 pasos</h2>
-<div class="estilo-24">
-<div class="estilo-25"><div class="estilo-26">Paso 1</div><h3 class="estilo-27">Registra la boleta</h3><img class="paso-imagen" src="Boleta Vivo.png" alt="Pantalla de registro de boleta de pollo vivo" loading="lazy"><p class="estilo-28">Pollo vivo o beneficiado, con varios productos y pesadas. Al guardar, el sistema genera el ticket para imprimir o compartir.</p></div>
-<div class="estilo-25"><div class="estilo-26">Paso 2</div><h3 class="estilo-27">Registra los pagos</h3><img class="paso-imagen" src="pagos.png" alt="Pantalla de registro de pagos" loading="lazy"><p class="estilo-28">Anota cada pago de la boleta (efectivo, yape y más) y el saldo se actualiza.</p></div>
-<div class="estilo-25"><div class="estilo-26">Paso 3</div><h3 class="estilo-27">Mira tus saldos</h3><img class="paso-imagen" src="lista.png" alt="Lista de boletas y saldos" loading="lazy"><p class="estilo-28">La lista de boletas muestra el monto del día, la deuda total y el saldo de cada cliente.</p></div>
-</div></div></div>
-<div class="sec estilo-8" id="planes"><div class="in">
-<h2 class="h2 estilo-12">Elige tu plan</h2>
-<div class="estilo-29">
-<div class="estilo-30"><div class="estilo-31">Básico</div><div class="estilo-32">S/ 79 <span class="estilo-33">/ mes</span></div><ul class="estilo-34"><li>Boletas y clientes</li><li>Pagos y gastos</li><li>Reportes básicos</li></ul><a class="btn estilo-12" href="https://wa.me/51970338838?text=Hola%2C%20quiero%20una%20demo%20del%20Sistema%20Av%C3%ADcola">Lo quiero</a></div><div class="estilo-35"><div class="estilo-36">Estándar · el más elegido</div><div class="estilo-32">S/ 95 <span class="estilo-33">/ mes</span></div><ul class="estilo-34"><li>Todo lo del Básico</li><li>Reportes PDF y Excel</li><li>Multiusuario</li><li>Respaldos automáticos</li></ul><a class="btn estilo-12" href="https://wa.me/51970338838?text=Hola%2C%20quiero%20una%20demo%20del%20Sistema%20Av%C3%ADcola">Lo quiero</a></div><div class="estilo-30"><div class="estilo-31">Personalizado</div><div class="estilo-32">A convenir</div><ul class="estilo-34"><li>Módulos a medida</li><li>Capacitación</li><li>Soporte prioritario</li></ul><a class="btn estilo-12" href="https://wa.me/51970338838?text=Hola%2C%20quiero%20una%20demo%20del%20Sistema%20Av%C3%ADcola">Pedir cotización</a></div>
-</div></div></div>
-<div class="sec estilo-37"><div class="in estilo-38">
-<h2 class="h2 estilo-39">Escríbenos y te mostramos el sistema</h2>
-<p class="estilo-40">Respondemos por WhatsApp: +51 970 338 838</p>
-<a class="btn estilo-41" href="https://wa.me/51970338838?text=Hola%2C%20quiero%20una%20demo%20del%20Sistema%20Av%C3%ADcola">Abrir WhatsApp</a>
-</div></div>
-<div class="estilo-42">© <span id="year">2026</span> Sistema Avícola Mype. Todos los derechos reservados.</div>
-<a aria-label="Escribir por WhatsApp" class="estilo-43"
-   href="https://wa.me/51970338838?text=Hola%2C%20quiero%20una%20demo%20del%20Sistema%20Av%C3%ADcola">
-  <img src="https://cdn.simpleicons.org/whatsapp/FFFFFF"
-       alt="" width="34" height="34" aria-hidden="true">
-</a>
+  <div class="estilo-2">
+    <div class="estilo-3"><span>Sistema Avícola <span class="estilo-4">Mype</span></span></div>
+    <div class="estilo-5">
+      <a class="estilo-6" href="#caracteristicas">Características</a>
+      <a class="estilo-6" href="#como-funciona">Cómo funciona</a>
+      <a class="estilo-6" href="#planes">Planes</a>
+      <a class="btn estilo-7" href="https://wa.me/51970338838?text=Hola%2C%20quiero%20una%20demo%20del%20Sistema%20Av%C3%ADcola">Demo Gratis</a>
+    </div>
+  </div>
+
+  <div class="sec estilo-8">
+    <div class="in estilo-9">
+      <h1 class="estilo-10">¿Todavía anotas tus boletas en un <span class="estilo-4">cuaderno</span>?</h1>
+      <p class="estilo-11">Pasa tu avícola a un sistema que registra boletas, pagos y gastos por ti, y te muestra el saldo del día sin hacer cuentas.</p>
+      <a class="btn" href="https://wa.me/51970338838?text=Hola%2C%20quiero%20una%20demo%20del%20Sistema%20Av%C3%ADcola">Quiero verlo funcionando</a>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="in">
+      <h2 class="h2 estilo-12">Del cuaderno al sistema</h2>
+      <div class="estilo-13">
+        <div class="estilo-14">
+          <div class="estilo-15">Antes</div>
+          <ul class="estilo-16">
+            <li>Boletas anotadas a mano</li>
+            <li>Cuentas con calculadora</li>
+            <li>Pagos a proveedores sin control</li>
+            <li>Un saldo que no siempre cuadra</li>
+          </ul>
+        </div>
+        <div class="estilo-17">
+          <div class="estilo-15">Con Sistema Avícola</div>
+          <ul class="estilo-16">
+            <li>Boletas digitadas en segundos</li>
+            <li>Pagos y gastos ordenados</li>
+            <li>Saldo a favor de cada proveedor</li>
+            <li>Saldo del día al instante</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec estilo-8" id="caracteristicas">
+    <div class="in">
+      <h2 class="h2 estilo-12">Características</h2>
+      <div class="estilo-18">
+        <div class="estilo-19">
+          <h3 class="estilo-20">Clientes y Boletas</h3>
+          <p class="estilo-21">Registro de clientes, boletas con devoluciones y exportación a Excel.</p>
+        </div>
+        <div class="estilo-22">
+          <h3 class="estilo-20">Pagos y Saldos</h3>
+          <p class="estilo-21">Historial de pagos, gestión de saldos y reportes diarios.</p>
+        </div>
+        <div class="estilo-23">
+          <h3 class="estilo-20">Reportes y Backups</h3>
+          <p class="estilo-21">Exportación, backup automático y limpieza de datos antiguos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" id="como-funciona">
+    <div class="in">
+      <h2 class="h2 estilo-12">Así funciona, en 3 pasos</h2>
+      <div class="estilo-24">
+        <div class="estilo-25">
+          <div class="estilo-26">Paso 1</div>
+          <h3 class="estilo-27">Registra la boleta</h3>
+          <img class="paso-imagen" src="Boleta Vivo.png" alt="Pantalla de registro de boleta de pollo vivo" title="Haz clic para agrandar" loading="lazy">
+          <p class="estilo-28">Pollo vivo o beneficiado, con varios productos y pesadas. Al guardar, el sistema genera el ticket para imprimir o compartir.</p>
+        </div>
+        <div class="estilo-25">
+          <div class="estilo-26">Paso 2</div>
+          <h3 class="estilo-27">Registra los pagos</h3>
+          <img class="paso-imagen" src="pagos.png" alt="Pantalla de registro de pagos" title="Haz clic para agrandar" loading="lazy">
+          <p class="estilo-28">Anota cada pago de la boleta (efectivo, yape y más) y el saldo se actualiza.</p>
+        </div>
+        <div class="estilo-25">
+          <div class="estilo-26">Paso 3</div>
+          <h3 class="estilo-27">Mira tus saldos</h3>
+          <img class="paso-imagen" src="lista.png" alt="Lista de boletas y saldos" title="Haz clic para agrandar" loading="lazy">
+          <p class="estilo-28">La lista de boletas muestra el monto del día, la deuda total y el saldo de cada cliente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec estilo-8" id="planes">
+    <div class="in">
+      <h2 class="h2 estilo-12">Elige tu plan</h2>
+      <div class="estilo-29">
+        <div class="estilo-30">
+          <div class="estilo-31">Básico</div>
+          <div class="estilo-32">S/ 79 <span class="estilo-33">/ mes</span></div>
+          <ul class="estilo-34">
+            <li>Boletas y clientes</li>
+            <li>Pagos y gastos</li>
+            <li>Reportes básicos</li>
+          </ul>
+          <a class="btn estilo-12" href="https://wa.me/51970338838?text=Hola%2C%20quiero%20una%20demo%20del%20Sistema%20Av%C3%ADcola">Lo quiero</a>
+        </div>
+        <div class="estilo-35">
+          <div class="estilo-36">Estándar · el más elegido</div>
+          <div class="estilo-32">S/ 95 <span class="estilo-33">/ mes</span></div>
+          <ul class="estilo-34">
+            <li>Todo lo del Básico</li>
+            <li>Reportes PDF y Excel</li>
+            <li>Multiusuario</li>
+            <li>Respaldos automáticos</li>
+          </ul>
+          <a class="btn estilo-12" href="https://wa.me/51970338838?text=Hola%2C%20quiero%20una%20demo%20del%20Sistema%20Av%C3%ADcola">Lo quiero</a>
+        </div>
+        <div class="estilo-30">
+          <div class="estilo-31">Personalizado</div>
+          <div class="estilo-32">A convenir</div>
+          <ul class="estilo-34">
+            <li>Módulos a medida</li>
+            <li>Capacitación</li>
+            <li>Soporte prioritario</li>
+          </ul>
+          <a class="btn estilo-12" href="https://wa.me/51970338838?text=Hola%2C%20quiero%20una%20demo%20del%20Sistema%20Av%C3%ADcola">Pedir cotización</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec estilo-37">
+    <div class="in estilo-38">
+      <h2 class="h2 estilo-39">Escríbenos y te mostramos el sistema</h2>
+      <p class="estilo-40">
+        Respondemos por WhatsApp: <strong>+51 970 338 838</strong><br>
+        O escríbenos al correo: <strong><a href="mailto:raulfq2@gmail.com?subject=Consulta%20Sistema%20Av%C3%ADcola" style="text-decoration:underline;">raulfq2@gmail.com</a></strong>
+      </p>
+      <div class="botones-contacto">
+        <a class="btn estilo-41" href="https://wa.me/51970338838?text=Hola%2C%20quiero%20una%20demo%20del%20Sistema%20Av%C3%ADcola">Abrir WhatsApp</a>
+        <a class="btn estilo-41-sec" href="mailto:raulfq2@gmail.com?subject=Demo%20Sistema%20Av%C3%ADcola&body=Hola%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20Sistema%20Av%C3%ADcola.">Enviar Correo</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="estilo-42">© <span id="year">2026</span> Sistema Avícola Mype. Todos los derechos reservados.</div>
+
+  <a aria-label="Escribir por WhatsApp" class="estilo-43" href="https://wa.me/51970338838?text=Hola%2C%20quiero%20una%20demo%20del%20Sistema%20Av%C3%ADcola">
+    <img src="https://cdn.simpleicons.org/whatsapp/FFFFFF" alt="" width="34" height="34" aria-hidden="true">
+  </a>
 </div>
 
+<!-- Visor modal para agrandar las imágenes de los pasos -->
+<div id="visorModal" class="visor-modal" aria-hidden="true">
+  <span id="visorCerrar" class="visor-cerrar" title="Cerrar">&times;</span>
+  <img id="visorImg" class="visor-contenido" src="" alt="Vista ampliada">
+</div>
 
 <script>
-// Funciones generales de la página.
 document.addEventListener("DOMContentLoaded", () => {
+  // Actualizar año en el pie de página
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
-});
 
-</script></body>
+  // Lógica para agrandar las imágenes de los pasos
+  const modal = document.getElementById("visorModal");
+  const modalImg = document.getElementById("visorImg");
+  const cerrarBtn = document.getElementById("visorCerrar");
+  const imagenesPasos = document.querySelectorAll(".paso-imagen");
+
+  imagenesPasos.forEach(img => {
+    img.addEventListener("click", () => {
+      modalImg.src = img.src;
+      modalImg.alt = img.alt;
+      modal.classList.add("activo");
+    });
+  });
+
+  const cerrarModal = () => {
+    modal.classList.remove("activo");
+    modalImg.src = "";
+  };
+
+  cerrarBtn.addEventListener("click", cerrarModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) cerrarModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("activo")) {
+      cerrarModal();
+    }
+  });
+});
+</script>
+</body>
 </html>
