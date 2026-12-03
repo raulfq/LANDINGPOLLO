@@ -124,6 +124,91 @@ html { scroll-behavior: smooth; }
 @media (max-width: 640px) {
   .sec { padding: 52px 6vw; }
 }
+
+/* ===== Animaciones sutiles para la landing ===== */
+
+/* Entrada progresiva de la portada */
+.estilo-9 > h1 {
+  animation: entradaArriba .75s cubic-bezier(.2,.7,.2,1) both;
+}
+.estilo-9 > p {
+  animation: entradaArriba .75s .16s cubic-bezier(.2,.7,.2,1) both;
+}
+.estilo-9 > .btn {
+  animation: entradaArriba .75s .30s cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes entradaArriba {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Elementos que aparecen al entrar en pantalla */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Aparición escalonada de tarjetas */
+.estilo-13 > .reveal:nth-child(2),
+.estilo-18 > .reveal:nth-child(2),
+.estilo-24 > .reveal:nth-child(2),
+.estilo-29 > .reveal:nth-child(2) { transition-delay: .12s; }
+
+.estilo-13 > .reveal:nth-child(3),
+.estilo-18 > .reveal:nth-child(3),
+.estilo-24 > .reveal:nth-child(3),
+.estilo-29 > .reveal:nth-child(3) { transition-delay: .24s; }
+
+/* Movimiento suave al pasar el cursor */
+.estilo-14, .estilo-17,
+.estilo-19, .estilo-22, .estilo-23,
+.estilo-25, .estilo-30, .estilo-35 {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.estilo-14:hover, .estilo-17:hover,
+.estilo-19:hover, .estilo-22:hover, .estilo-23:hover,
+.estilo-25:hover, .estilo-30:hover, .estilo-35:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(43,26,16,.12);
+}
+
+/* Botones con respuesta visual */
+.btn {
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(43,26,16,.16);
+}
+.btn:active { transform: translateY(-1px) scale(.98); }
+
+/* Pulso discreto del acceso flotante a WhatsApp */
+.estilo-43 {
+  animation: pulsoWhatsApp 2.8s ease-in-out infinite;
+}
+@keyframes pulsoWhatsApp {
+  0%, 100% { box-shadow: 0 6px 18px rgba(0,0,0,.25), 0 0 0 0 rgba(37,211,102,.35); }
+  50% { box-shadow: 0 6px 18px rgba(0,0,0,.25), 0 0 0 10px rgba(37,211,102,0); }
+}
+
+/* El usuario puede pedir menos movimiento en su dispositivo */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
 </style>
 </head>
 <body>
@@ -295,6 +380,30 @@ document.addEventListener("DOMContentLoaded", () => {
   // Actualizar año en el pie de página
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
+
+  // Animaciones al desplazarse: aparecen solo cuando cada sección entra en pantalla.
+  const elementosAnimados = document.querySelectorAll(
+    ".sec .h2, .estilo-13 > div, .estilo-18 > div, " +
+    ".estilo-24 > div, .estilo-29 > div, .estilo-37 .in"
+  );
+
+  elementosAnimados.forEach(elemento => elemento.classList.add("reveal"));
+
+  if ("IntersectionObserver" in window) {
+    const observador = new IntersectionObserver((entradas, observer) => {
+      entradas.forEach(entrada => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add("visible");
+          observer.unobserve(entrada.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -35px 0px" });
+
+    elementosAnimados.forEach(elemento => observador.observe(elemento));
+  } else {
+    elementosAnimados.forEach(elemento => elemento.classList.add("visible"));
+  }
+
 
   // Lógica para agrandar las imágenes de los pasos
   const modal = document.getElementById("visorModal");
