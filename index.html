@@ -24,7 +24,92 @@ html { scroll-behavior: smooth; }
 
 /* Estilos de la página */
 .estilo-1 { font-family:Inter,sans-serif;background:#FFFFFF;color:#2B1A10;min-height:100vh }
-.estilo-2 { display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:18px 6vw;border-bottom:1px solid #F5D5BC }
+/* Barra de navegación fija */
+.estilo-2 {
+  position: sticky;
+  top: 0;
+  z-index: 9990;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 6vw;
+  background: rgba(255,255,255,.97);
+  border-bottom: 1px solid #F5D5BC;
+  box-shadow: 0 2px 8px rgba(43,26,16,.05);
+  transition: box-shadow .3s ease, background .3s ease;
+  backdrop-filter: blur(12px);
+}
+
+/* Sombra más marcada al desplazarse */
+.estilo-2.con-sombra {
+  box-shadow: 0 6px 22px rgba(43,26,16,.15);
+  background: #FFFFFF;
+}
+
+/* Opciones de navegación */
+.estilo-6 {
+  display: inline-block;
+  padding: 12px 10px;
+  border-radius: 7px;
+  position: relative;
+  transition: color .25s ease, background .25s ease;
+}
+
+/* Opción correspondiente a la sección visible */
+.estilo-6.activo {
+  color: #E8590C;
+  background: #FFF0E3;
+  font-weight: 700;
+}
+
+.estilo-6.activo::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 10px;
+  right: 10px;
+  height: 3px;
+  border-radius: 5px;
+  background: #FF7A1A;
+  animation: aparecerLinea .25s ease;
+}
+
+@keyframes aparecerLinea {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Evita que el encabezado de cada sección quede tapado */
+#caracteristicas,
+#como-funciona,
+#planes {
+  scroll-margin-top: 120px;
+}
+
+/* Ajustes para celulares */
+@media (max-width: 640px) {
+  .estilo-2 {
+    padding: 12px 5vw;
+    gap: 8px;
+  }
+
+  .estilo-5 {
+    gap: 8px;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .estilo-6 {
+    padding: 9px 8px;
+    font-size: 13px;
+  }
+
+  .estilo-7 {
+    padding: 10px 14px;
+  }
+}
 .estilo-3 { display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#2B1A10 }
 .estilo-4 { color:#E8590C }
 .estilo-5 { display:flex;flex-wrap:wrap;gap:20px;align-items:center;font-size:15px;font-weight:500 }
@@ -216,9 +301,11 @@ html { scroll-behavior: smooth; }
   <div class="estilo-2">
     <div class="estilo-3"><span>Sistema Avícola <span class="estilo-4">Mype</span></span></div>
     <div class="estilo-5">
-      <a class="estilo-6" href="#caracteristicas">Características</a>
-      <a class="estilo-6" href="#como-funciona">Cómo funciona</a>
-      <a class="estilo-6" href="#planes">Planes</a>
+      <a class="estilo-6" data-seccion="caracteristicas" href="#caracteristicas">Características</a>
+
+<a class="estilo-6" data-seccion="como-funciona" href="#como-funciona">Cómo funciona</a>
+
+<a class="estilo-6" data-seccion="planes" href="#planes">Planes</a>
       <a class="btn estilo-7" href="https://wa.me/51970338838?text=Hola%2C%20quiero%20una%20demo%20del%20Sistema%20Av%C3%ADcola">Demo Gratis</a>
     </div>
   </div>
@@ -380,7 +467,44 @@ document.addEventListener("DOMContentLoaded", () => {
   // Actualizar año en el pie de página
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
+  // Barra fija: sombra al desplazarse
+const barraNavegacion = document.querySelector(".estilo-2");
 
+const actualizarSombra = () => {
+  barraNavegacion.classList.toggle("con-sombra", window.scrollY > 10);
+};
+
+window.addEventListener("scroll", actualizarSombra, { passive: true });
+actualizarSombra();
+
+// Resaltar automáticamente la opción según la sección visible
+const enlacesNavegacion = document.querySelectorAll("[data-seccion]");
+
+const seccionesNavegacion = [
+  ...document.querySelectorAll("#caracteristicas, #como-funciona, #planes")
+];
+
+if ("IntersectionObserver" in window) {
+  const observadorNavegacion = new IntersectionObserver((entradas) => {
+    entradas.forEach(entrada => {
+      if (entrada.isIntersecting) {
+        enlacesNavegacion.forEach(enlace => {
+          enlace.classList.toggle(
+            "activo",
+            enlace.dataset.seccion === entrada.target.id
+          );
+        });
+      }
+    });
+  }, {
+    rootMargin: "-25% 0px -60% 0px",
+    threshold: 0
+  });
+
+  seccionesNavegacion.forEach(seccion => {
+    observadorNavegacion.observe(seccion);
+  });
+}
   // Animaciones al desplazarse: aparecen solo cuando cada sección entra en pantalla.
   const elementosAnimados = document.querySelectorAll(
     ".sec .h2, .estilo-13 > div, .estilo-18 > div, " +
@@ -434,6 +558,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+
+  
 </script>
 </body>
 </html>
